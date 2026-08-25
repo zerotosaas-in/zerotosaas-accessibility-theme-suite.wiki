@@ -6,13 +6,13 @@ This document tracks **remaining engineering work** for the **ZeroToSaaS Accessi
 
 ## Prioritized Enhancement Matrix (Remaining)
 
-| Priority | Category | Feature / Enhancement | Impact | Effort |
-| :--- | :--- | :--- | :--- | :--- |
-| **P2** | Ergonomics | **Wellness Layer (Guardian, Eye-Break v2, Blink Coach, FocusFlow/Pomodoro)** | Active behavioral health layer: continuous-work Guardian, idle-aware ocular rest, blink lubrication cues, and Pomodoro fused with 20-20-20 breaks. | High |
-| **P2** | UX | **Status Bar Widget** | `$(shield) ZeroToSaaS [AAA]` badge with quick-access menu. | Low |
-| **P2** | Configuration | **Settings UI Grouping & Ordering** | Scoped `title` groups + `order` fields in `package.json` so Preferences groups settings logically. | Low |
-| **P3** | Configuration | **Native-Setting Duplication Audit** | Audit remaining `zerotosaas.*` settings for any other duplication of native VS Code/VSCodium capabilities. | Low |
-| **P3** | Validation | **APCA Gap Remediation (Palette Audit)** | Close the 400 APCA L^c gaps catalogued in [apca-gaps.json](https://github.com/zerotosaas-in/zerotosaas-accessibility-theme-suite/blob/main/docs/apca-gaps.json) by adjusting palette colors to meet WCAG 3.0 draft thresholds. | Medium |
+| Priority | Category      | Feature / Enhancement                                                        | Impact                                                                                                                                                                                                                              | Effort |
+| :------- | :------------ | :--------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----- |
+| **P2**   | Ergonomics    | **Wellness Layer (Guardian, Eye-Break v2, Blink Coach, FocusFlow/Pomodoro)** | Active behavioral health layer: continuous-work Guardian, idle-aware ocular rest, blink lubrication cues, and Pomodoro fused with 20-20-20 breaks.                                                                                  | High   |
+| **P2**   | UX            | **Status Bar Widget**                                                        | `$(shield) ZeroToSaaS [AAA]` badge with quick-access menu.                                                                                                                                                                          | Low    |
+| **P2**   | Configuration | **Settings UI Grouping & Ordering**                                          | Scoped `title` groups + `order` fields in `package.json` so Preferences groups settings logically.                                                                                                                                  | Low    |
+| **P3**   | Configuration | **Native-Setting Duplication Audit**                                         | Audit remaining `zerotosaas.*` settings for any other duplication of native VS Code/VSCodium capabilities.                                                                                                                          | Low    |
+| **P3**   | Validation    | **APCA Gap Remediation (Palette Audit)**                                     | Close the 400 APCA L^c gaps catalogued in [apca-gaps.json](https://github.com/zerotosaas-in/zerotosaas-accessibility-theme-suite/blob/main/docs/data/apca-gaps.json) by adjusting palette colors to meet WCAG 3.0 draft thresholds. | Medium |
 
 ---
 
@@ -54,7 +54,7 @@ The existing 20-20-20 Ocular Rest Assistant (`src/extension.js`) is a minimal wa
 APCA 0.0.98G (WCAG 3.0 draft) L^c scoring is implemented in `scripts/validate-contrast.js` with a **soft gate**: WCAG 2.1 AAA (7:1) remains the hard build gate, while APCA gaps are tracked but do not fail the build.
 
 - [ ] **Close APCA gaps** (palette audit):
-  - 400 gaps are catalogued in [apca-gaps.json](https://github.com/zerotosaas-in/zerotosaas-accessibility-theme-suite/blob/main/docs/apca-gaps.json) — 293 body text (|L^c| < 75), 77 fine text (|L^c| < 90), 30 non-text UI (|L^c| < 60).
+  - 400 gaps are catalogued in [apca-gaps.json](https://github.com/zerotosaas-in/zerotosaas-accessibility-theme-suite/blob/main/docs/data/apca-gaps.json) — 293 body text (|L^c| < 75), 77 fine text (|L^c| < 90), 30 non-text UI (|L^c| < 60).
   - Gaps are concentrated in night themes (dark-bg/light-text polarity, where APCA scores are naturally lower than WCAG ratios for the same pairs).
   - Closing these requires adjusting palette token colors — a separate effort that needs design review since it modifies theme colors across all 20 variants.
 
